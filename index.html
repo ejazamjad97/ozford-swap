@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ozford Swap – buy, sell and swap with Ozford students</title>
+  <meta name="description" content="A student-only marketplace for Ozford students to buy, sell, swap and give away textbooks, furniture and more.">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header, footer and tab bar are added by js/ui.js so they stay the same on every page -->
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Buy, sell and swap with Ozford students</h1>
+          <p>Textbooks for your units, furniture for your room and free stuff from students moving out. Every member is a verified Ozford student.</p>
+          <form class="hero-search" action="browse.html" role="search">
+            <label class="sr-only" for="hero-q">Search items or unit codes</label>
+            <input id="hero-q" name="q" type="search" placeholder="Try “desk” or “ICT6400”">
+            <button class="btn btn-accent" type="submit">Search</button>
+          </form>
+          <div class="trust-row">
+            <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg> Verified students only</span>
+            <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg> Search by unit code</span>
+            <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg> Meet at campus Swap Spots</span>
+          </div>
+        </div>
+        <aside class="hero-art how" aria-label="How it works">
+          <ol>
+            <li><b>Find it</b>Search by item or unit code.</li>
+            <li><b>Message the seller</b>Chat without sharing your phone number.</li>
+            <li><b>Meet at a Swap Spot</b>Pick a campus spot and time in the chat.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" aria-labelledby="cat-h">
+        <h2 id="cat-h">Browse by category</h2>
+        <div class="cat-strip" id="categories"></div>
+      </section>
+
+      <section class="section" aria-labelledby="units-h" id="units-section">
+        <div class="section-head"><h2 id="units-h">For your units</h2><a href="browse.html?cat=textbooks">All textbooks</a></div>
+        <div class="grid" id="unit-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="new-h">
+        <div class="section-head"><h2 id="new-h">Just listed</h2><a href="browse.html">See all</a></div>
+        <div class="grid" id="latest-grid"></div>
+      </section>
+
+      <section class="section" aria-labelledby="free-h">
+        <div class="section-head"><h2 id="free-h">Free to a good home</h2><a href="browse.html?free=1">See all free</a></div>
+        <div class="grid" id="free-grid"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

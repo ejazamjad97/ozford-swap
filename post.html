@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post an item – Ozford Swap</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="main" class="container post-wrap">
+    <div class="section-head">
+      <h1>Post an item</h1>
+      <a class="btn btn-ghost" href="index.html">Cancel</a>
+    </div>
+
+    <!-- Phones: a progress bar. Tablet and desktop: the bar is hidden and the count is shown as text. -->
+    <div class="progress" aria-live="polite">
+      <div class="progress-bar"><span id="progress-fill"></span></div>
+      <p id="progress-text">0 of 5 required fields done</p>
+    </div>
+
+    <div class="post-grid">
+      <form id="post-form" novalidate>
+        <div class="field">
+          <span class="label-like"><b>Photo</b> <span class="opt">(optional)</span></span>
+          <label class="photo-drop" for="photo">
+            <img class="photo-thumb" id="photo-thumb" src="img/other-400.png" alt="">
+            <span><b>Add a photo</b><br><span class="small muted">Opens the camera on a phone. JPG or PNG.</span></span>
+            <input type="file" id="photo" accept="image/*" capture="environment">
+          </label>
+          <p class="field-error" id="photo-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" required minlength="5" maxlength="60" placeholder="e.g. Database Systems textbook">
+          <p class="field-error" id="title-error"></p>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required><option value="">Choose…</option></select>
+            <p class="field-error" id="category-error"></p>
+          </div>
+          <div class="field">
+            <label for="unit">Unit code <span class="opt">(textbooks)</span></label>
+            <input id="unit" name="unit" maxlength="7" pattern="[A-Z]{3}[0-9]{4}" placeholder="e.g. ICT6400" autocapitalize="characters" aria-describedby="unit-hint">
+            <p class="hint" id="unit-hint">Students in this unit will see your book on their Home page.</p>
+            <p class="field-error" id="unit-error"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="price">Price (AUD)</label>
+            <input id="price" name="price" type="number" inputmode="numeric" min="0" max="500" step="1" required placeholder="0–500">
+            <label class="check"><input type="checkbox" id="free"> Give it away free</label>
+            <p class="field-error" id="price-error"></p>
+          </div>
+          <div class="field">
+            <label for="spot">Swap Spot</label>
+            <select id="spot" name="spot" required></select>
+            <p class="hint">Where you would like to meet on campus.</p>
+          </div>
+        </div>
+
+        <fieldset class="field" style="border:0;padding:0;margin:0 0 16px">
+          <legend>Condition</legend>
+          <label class="check"><input type="radio" name="condition" value="Like new" required> Like new</label>
+          <label class="check"><input type="radio" name="condition" value="Good"> Good</label>
+          <label class="check"><input type="radio" name="condition" value="Fair"> Fair</label>
+          <p class="field-error" id="condition-error"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" required minlength="20" maxlength="500" placeholder="Condition, size, edition, pickup times…" aria-describedby="desc-count"></textarea>
+          <p class="hint" id="desc-count">0 / 500 characters (at least 20)</p>
+          <p class="field-error" id="description-error"></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Post listing</button>
+      </form>
+
+      <aside class="preview" aria-labelledby="preview-h">
+        <h2 id="preview-h">Live preview</h2>
+        <p class="small muted">This is how your listing will look to other students.</p>
+        <div id="preview-card"></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="js/post.js"></script>
+</body>
+</html>

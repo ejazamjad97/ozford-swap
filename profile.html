@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile – Ozford Swap</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="main" class="container section">
+    <div class="profile-grid">
+      <div>
+        <section class="panel profile-card" id="profile-card" aria-label="Your profile"></section>
+
+        <!-- Moving-out mode: one pickup deadline and one discount for every listing -->
+        <section class="panel moving" aria-labelledby="moving-h">
+          <h2 id="moving-h">Moving out?</h2>
+          <p class="small" id="moving-status">Set one pickup deadline and lower all your prices at once.</p>
+          <form class="moving-form" id="moving-form" novalidate>
+            <div class="field">
+              <label for="move-date">Pickup deadline</label>
+              <input id="move-date" type="date" required>
+              <p class="field-error" id="move-date-error"></p>
+            </div>
+            <div class="field">
+              <label for="move-discount">Lower all prices by</label>
+              <select id="move-discount">
+                <option value="10">10%</option><option value="20" selected>20%</option>
+                <option value="30">30%</option><option value="50">50%</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;gap:8px">
+              <button class="btn btn-primary" type="submit" id="move-save">Turn on</button>
+              <button class="btn btn-ghost" type="button" id="move-off" hidden>Turn off</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Account and data">
+          <p class="small muted">Prototype tools: the sample data is stored as XML in your browser.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="btn btn-ghost" type="button" id="download-xml">Download data (XML)</button>
+            <button class="btn btn-ghost" type="button" id="reset">Reset demo data</button>
+            <button class="btn btn-danger-text" type="button" id="signout">Sign out</button>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="my-h">
+        <div class="section-head"><h1 id="my-h" style="margin:0">My listings</h1><a class="btn btn-accent" href="post.html">Post an item</a></div>
+        <div class="tabs" role="tablist" aria-label="Listing status">
+          <button role="tab" aria-selected="true" data-tab="active">Active</button>
+          <button role="tab" aria-selected="false" data-tab="reserved">Reserved</button>
+          <button role="tab" aria-selected="false" data-tab="sold">Sold</button>
+        </div>
+        <div class="my-list" id="my-list" role="tabpanel"></div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

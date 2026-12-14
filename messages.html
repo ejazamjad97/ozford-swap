@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages – Ozford Swap</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Split view on tablet and desktop. On phones the list and the chat are separate screens:
+       messages.html shows the list, messages.html?c=c1 shows one chat. -->
+  <main id="main" class="container">
+    <div class="msg-layout" id="layout">
+      <section class="convo-pane" aria-labelledby="convos-h">
+        <h1 id="convos-h" style="padding:16px 16px 4px;font-size:20px">Messages</h1>
+        <ul class="convo-list" id="convo-list"></ul>
+      </section>
+      <section class="thread-pane" id="thread" aria-label="Conversation"></section>
+    </div>
+  </main>
+  <script type="module" src="js/messages.js"></script>
+</body>
+</html>
