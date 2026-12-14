@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Ozford Swap sample data.
+  All pages load this one file with fetch() and read it with DOMParser (see js/data.js).
+  The internal DTD below documents the structure the JavaScript expects.
+-->
+<!DOCTYPE ozfordSwap [
+  <!ELEMENT ozfordSwap (categories, swapSpots, users, listings, conversations)>
+  <!ELEMENT categories (category+)>
+  <!ELEMENT category (#PCDATA)>
+  <!ATTLIST category id ID #REQUIRED image CDATA #REQUIRED>
+  <!ELEMENT swapSpots (spot+)>
+  <!ELEMENT spot (name, hours)>
+  <!ATTLIST spot id ID #REQUIRED>
+  <!ELEMENT users (user+)>
+  <!ELEMENT user (name, email, course, units, joined)>
+  <!ATTLIST user id ID #REQUIRED verified (true|false) "false"
+                 movingOut CDATA #IMPLIED discount CDATA #IMPLIED>
+  <!ELEMENT listings (listing+)>
+  <!ELEMENT listing (title, price, category, unit?, condition, spot, posted, description)>
+  <!ATTLIST listing id ID #REQUIRED seller IDREF #REQUIRED status (active|reserved|sold) "active"
+                    photo CDATA #IMPLIED>
+  <!ELEMENT conversations (conversation*)>
+  <!ELEMENT conversation (message*, meetup?)>
+  <!ATTLIST conversation id ID #REQUIRED listing IDREF #REQUIRED buyer IDREF #REQUIRED>
+  <!ELEMENT message (#PCDATA)>
+  <!ATTLIST message from IDREF #REQUIRED time CDATA #REQUIRED>
+  <!ELEMENT meetup EMPTY>
+  <!ATTLIST meetup spot IDREF #REQUIRED time CDATA #REQUIRED by IDREF #REQUIRED status (proposed|accepted) "proposed">
+  <!ELEMENT name (#PCDATA)>  <!ELEMENT hours (#PCDATA)>  <!ELEMENT email (#PCDATA)>
+  <!ELEMENT course (#PCDATA)> <!ELEMENT units (#PCDATA)>  <!ELEMENT joined (#PCDATA)>
+  <!ELEMENT title (#PCDATA)>  <!ELEMENT price (#PCDATA)>  <!ELEMENT unit (#PCDATA)>
+  <!ELEMENT condition (#PCDATA)> <!ELEMENT posted (#PCDATA)> <!ELEMENT description (#PCDATA)>
+]>
+<ozfordSwap>
+
+  <categories>
+    <category id="textbooks" image="textbooks">Textbooks</category>
+    <category id="furniture" image="furniture">Furniture</category>
+    <category id="electronics" image="electronics">Electronics</category>
+    <category id="clothing" image="clothing">Clothing</category>
+    <category id="kitchen" image="kitchen">Kitchen</category>
+    <category id="other" image="other">Other</category>
+  </categories>
+
+  <swapSpots>
+    <spot id="library"><name>Library foyer</name><hours>Mon–Fri 9am–6pm</hours></spot>
+    <spot id="reception"><name>Reception</name><hours>Mon–Fri 8:30am–5pm</hours></spot>
+    <spot id="lounge"><name>Student lounge</name><hours>Mon–Sat 9am–8pm</hours></spot>
+  </swapSpots>
+
+  <users>
+    <user id="u1" verified="true"><name>Daniel K.</name><email>daniel.k@student.ozford.edu.au</email><course>Master of IT</course><units>ICT6400 ICT5100</units><joined>2025-02</joined></user>
+    <user id="u2" verified="true"><name>Aisha R.</name><email>aisha.r@student.ozford.edu.au</email><course>Master of IT</course><units>ICT6400 ICT5200</units><joined>2025-07</joined></user>
+    <user id="u3" verified="true"><name>Mei L.</name><email>mei.l@student.ozford.edu.au</email><course>Master of Business</course><units>BUS5003 MKT5001</units><joined>2026-02</joined></user>
+    <user id="u4" verified="true"><name>Omar S.</name><email>omar.s@student.ozford.edu.au</email><course>Master of IT</course><units>ICT5100</units><joined>2025-10</joined></user>
+    <user id="u5" verified="true"><name>Lucia P.</name><email>lucia.p@student.ozford.edu.au</email><course>Master of Business</course><units>MKT5001</units><joined>2026-02</joined></user>
+    <user id="u6" verified="true"><name>Ravi N.</name><email>ravi.n@student.ozford.edu.au</email><course>Master of IT</course><units>ICT5100 ICT5200</units><joined>2024-10</joined></user>
+    <user id="u7" verified="true"><name>Chen W.</name><email>chen.w@student.ozford.edu.au</email><course>Master of IT</course><units>ICT6400</units><joined>2025-02</joined></user>
+    <user id="u8" verified="true"><name>Sara M.</name><email>sara.m@student.ozford.edu.au</email><course>Master of Business</course><units>BUS5003</units><joined>2025-07</joined></user>
+  </users>
+
+  <listings>
+    <listing id="l1" seller="u2"><title>Responsive Web Design textbook</title><price>25</price><category>textbooks</category><unit>ICT6400</unit><condition>Like new</condition><spot>library</spot><posted>2026-10-18T06:00</posted><description>Used for one trimester and kept in a cover. No notes or highlighting inside. Happy to meet at the library foyer between classes.</description></listing>
+    <listing id="l2" seller="u1"><title>White study desk, 120 cm</title><price>40</price><category>furniture</category><condition>Good</condition><spot>reception</spot><posted>2026-10-18T03:00</posted><description>Solid desk with one drawer. Small scratch on the left side. You will need a car or a friend to carry it.</description></listing>
+    <listing id="l3" seller="u3"><title>LED desk lamp</title><price>0</price><category>electronics</category><condition>Good</condition><spot>lounge</spot><posted>2026-10-17T10:00</posted><description>Three brightness levels, USB powered. Free to a good home.</description></listing>
+    <listing id="l4" seller="u4"><title>Electric kettle 1.7 L</title><price>10</price><category>kitchen</category><condition>Like new</condition><spot>reception</spot><posted>2026-10-17T08:00</posted><description>Bought in July, barely used. Auto switch-off works.</description></listing>
+    <listing id="l5" seller="u5"><title>Winter jacket, size M</title><price>20</price><category>clothing</category><condition>Good</condition><spot>library</spot><posted>2026-10-16T09:00</posted><description>Warm padded jacket, navy blue. Washed and ready to wear.</description></listing>
+    <listing id="l6" seller="u1"><title>Mini fridge, 45 L</title><price>60</price><category>kitchen</category><condition>Fair</condition><spot>reception</spot><posted>2026-10-16T05:00</posted><description>Works well, a bit noisy at night. Fits under a desk.</description></listing>
+    <listing id="l7" seller="u6"><title>Database Systems textbook</title><price>30</price><category>textbooks</category><unit>ICT5100</unit><condition>Good</condition><spot>library</spot><posted>2026-10-15T11:00</posted><description>Seventh edition, the one set for this unit. Some pencil notes in chapter 4.</description></listing>
+    <listing id="l8" seller="u7"><title>24-inch monitor</title><price>80</price><category>electronics</category><condition>Like new</condition><spot>lounge</spot><posted>2026-10-15T07:00</posted><description>Full HD with HDMI cable and stand. No dead pixels.</description></listing>
+    <listing id="l9" seller="u8"><title>Business Statistics textbook</title><price>18</price><category>textbooks</category><unit>BUS5003</unit><condition>Fair</condition><spot>reception</spot><posted>2026-10-14T10:00</posted><description>Cover is worn but all pages are fine.</description></listing>
+    <listing id="l10" seller="u5"><title>Marketing Principles textbook</title><price>22</price><category>textbooks</category><unit>MKT5001</unit><condition>Good</condition><spot>library</spot><posted>2026-10-14T06:00</posted><description>Latest edition. Light highlighting in the first three chapters.</description></listing>
+    <listing id="l11" seller="u1"><title>Office chair with arms</title><price>0</price><category>furniture</category><condition>Good</condition><spot>reception</spot><posted>2026-10-13T09:00</posted><description>Adjustable height. Free because I am moving out at the end of term.</description></listing>
+    <listing id="l12" seller="u2" status="reserved"><title>Networking Fundamentals textbook</title><price>28</price><category>textbooks</category><unit>ICT5200</unit><condition>Like new</condition><spot>lounge</spot><posted>2026-10-12T08:00</posted><description>Barely opened. Includes the lab workbook.</description></listing>
+  </listings>
+
+  <conversations>
+    <conversation id="c1" listing="l1" buyer="u1">
+      <message from="u1" time="2026-10-18T07:10">Hi Aisha, is the ICT6400 book still available?</message>
+      <message from="u2" time="2026-10-18T07:14">Yes it is! I'm on campus Tuesday and Thursday.</message>
+      <message from="u1" time="2026-10-18T07:16">Great, Tuesday after class works for me.</message>
+      <meetup spot="library" time="2026-10-20T13:00" by="u2" status="proposed"/>
+    </conversation>
+    <conversation id="c2" listing="l2" buyer="u6">
+      <message from="u6" time="2026-10-18T05:00">Would you take $35 for the desk?</message>
+      <message from="u1" time="2026-10-18T05:30">I can do $35 if you can pick it up this week.</message>
+    </conversation>
+    <conversation id="c3" listing="l8" buyer="u1">
+      <message from="u1" time="2026-10-16T12:00">Does the monitor have speakers?</message>
+      <message from="u7" time="2026-10-16T12:40">No speakers, sorry. It has a headphone port though.</message>
+    </conversation>
+  </conversations>
+
+</ozfordSwap>
